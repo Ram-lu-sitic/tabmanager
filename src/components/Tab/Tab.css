@@ -1,0 +1,211 @@
+/**
+ * Tab Styles
+ * Individual tab component with state indicators
+ */
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sitic-spacing-2);
+  padding: var(--sitic-spacing-2) var(--sitic-spacing-4);
+  background: var(--sitic-color-background-secondary);
+  border: 1px solid var(--sitic-color-border-default);
+  border-radius: var(--sitic-border-radius-md) var(--sitic-border-radius-md) 0 0;
+  cursor: pointer;
+  transition: all var(--sitic-animation-duration-fast) var(--sitic-animation-easing-default);
+  min-width: 120px;
+  max-width: 200px;
+  position: relative;
+  user-select: none;
+}
+
+.tab:hover {
+  background: var(--sitic-color-background-primary);
+  border-color: var(--sitic-color-border-strong);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--sitic-color-primary-500);
+  outline-offset: 2px;
+}
+
+/* Active state */
+.tab--active {
+  background: var(--sitic-color-background-primary);
+  border-bottom-color: var(--sitic-color-primary-500);
+  border-bottom-width: 3px;
+  padding-bottom: calc(var(--sitic-spacing-2) - 2px);
+  z-index: 1;
+}
+
+/* Pinned state */
+.tab--pinned {
+  background: var(--sitic-color-primary-50);
+  border-color: var(--sitic-color-primary-200);
+}
+
+.tab--pinned.tab--active {
+  background: var(--sitic-color-primary-100);
+}
+
+/* Loading state */
+.tab--loading {
+  opacity: 0.7;
+}
+
+.tab--loading .tab__icon {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Error state */
+.tab--error {
+  background: var(--sitic-color-semantic-error-subtle);
+  border-color: var(--sitic-color-semantic-error-base);
+}
+
+.tab--error:hover {
+  background: var(--sitic-color-semantic-error-hover);
+}
+
+/* Sleeping state */
+.tab--sleeping {
+  opacity: 0.5;
+  background: var(--sitic-color-background-tertiary);
+}
+
+/* Virtualized state */
+.tab--virtualized {
+  opacity: 0.4;
+  background: var(--sitic-color-background-tertiary);
+  font-style: italic;
+}
+
+/* Tab components */
+.tab__icon {
+  flex-shrink: 0;
+}
+
+.tab__title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--sitic-typography-font-size-sm);
+  color: var(--sitic-color-foreground-primary);
+}
+
+.tab--sleeping .tab__title,
+.tab--virtualized .tab__title {
+  color: var(--sitic-color-foreground-tertiary);
+}
+
+.tab__close,
+.tab__pin {
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: var(--sitic-spacing-1);
+  border-radius: var(--sitic-border-radius-sm);
+  transition: all var(--sitic-animation-duration-fast);
+  font-size: var(--sitic-typography-font-size-lg);
+  line-height: 1;
+  color: var(--sitic-color-foreground-secondary);
+}
+
+.tab__close:hover,
+.tab__pin:hover {
+  background: var(--sitic-color-background-tertiary);
+  color: var(--sitic-color-foreground-primary);
+}
+
+.tab__close:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.tab__pin--active {
+  color: var(--sitic-color-primary-600);
+}
+
+/* TabIcon sizes */
+.tab-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tab-icon--sm {
+  font-size: var(--sitic-typography-font-size-sm);
+  width: 14px;
+  height: 14px;
+}
+
+.tab-icon--md {
+  font-size: var(--sitic-typography-font-size-base);
+  width: 16px;
+  height: 16px;
+}
+
+.tab-icon--lg {
+  font-size: var(--sitic-typography-font-size-lg);
+  width: 20px;
+  height: 20px;
+}
+
+/* Icon state colors */
+.tab-icon--active {
+  color: var(--sitic-color-primary-600);
+}
+
+.tab-icon--loading {
+  color: var(--sitic-color-primary-500);
+}
+
+.tab-icon--error {
+  color: var(--sitic-color-semantic-error-base);
+}
+
+.tab-icon--sleeping {
+  color: var(--sitic-color-foreground-tertiary);
+}
+
+.tab-icon--virtualized {
+  color: var(--sitic-color-foreground-disabled);
+}
+
+.tab-icon--idle {
+  color: var(--sitic-color-foreground-secondary);
+}
+
+/* Dark mode support */
+[data-theme="dark"] .tab {
+  background: var(--sitic-color-background-secondary);
+  border-color: var(--sitic-color-border-default);
+}
+
+[data-theme="dark"] .tab:hover {
+  background: var(--sitic-color-background-primary);
+}
+
+[data-theme="dark"] .tab--active {
+  background: var(--sitic-color-background-primary);
+}
+
+[data-theme="dark"] .tab--pinned {
+  background: var(--sitic-color-primary-900);
+  border-color: var(--sitic-color-primary-700);
+}
+
+[data-theme="dark"] .tab--error {
+  background: var(--sitic-color-semantic-error-dark);
+}

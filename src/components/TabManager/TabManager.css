@@ -1,0 +1,65 @@
+/**
+ * TabManager Styles
+ * Using SiticTheme design tokens
+ */
+
+.tab-manager {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: var(--sitic-color-background-primary);
+  color: var(--sitic-color-foreground-primary);
+  font-family: var(--sitic-typography-font-family-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+.tab-manager__container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.tab-manager__header {
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--sitic-color-border-default);
+  background: var(--sitic-color-background-secondary);
+  min-height: 48px;
+}
+
+.tab-manager__content {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Placeholder styles (temporary for Day 1) */
+.tab-header-placeholder,
+.tab-panel-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sitic-spacing-4);
+  padding: var(--sitic-spacing-4);
+  color: var(--sitic-color-foreground-secondary);
+  font-size: var(--sitic-typography-font-size-sm);
+}
+
+.tab-panel-placeholder {
+  height: 100%;
+  flex-direction: column;
+}
+
+/* Dark mode support */
+[data-theme="dark"] .tab-manager {
+  background: var(--sitic-color-background-primary);
+  color: var(--sitic-color-foreground-primary);
+}
+
+[data-theme="dark"] .tab-manager__header {
+  background: var(--sitic-color-background-secondary);
+  border-bottom-color: var(--sitic-color-border-default);
+}

@@ -1,0 +1,134 @@
+/**
+ * TabHeader Styles
+ * Horizontal scrollable tab list
+ */
+
+.tab-header {
+  display: flex;
+  align-items: center;
+  gap: var(--sitic-spacing-2);
+  background: var(--sitic-color-background-secondary);
+  border-bottom: 2px solid var(--sitic-color-border-default);
+  padding: var(--sitic-spacing-2);
+  min-height: 48px;
+  position: relative;
+}
+
+.tab-header__tabs {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--sitic-spacing-1);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sitic-color-border-default) transparent;
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbar for cleaner look */
+.tab-header__tabs::-webkit-scrollbar {
+  height: 4px;
+}
+
+.tab-header__tabs::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tab-header__tabs::-webkit-scrollbar-thumb {
+  background: var(--sitic-color-border-default);
+  border-radius: var(--sitic-border-radius-full);
+}
+
+.tab-header__tabs::-webkit-scrollbar-thumb:hover {
+  background: var(--sitic-color-border-strong);
+}
+
+/* Scrollable indicator */
+.tab-header--scrollable .tab-header__tabs {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 20px,
+    black calc(100% - 20px),
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 20px,
+    black calc(100% - 20px),
+    transparent
+  );
+}
+
+.tab-header__tab-wrapper {
+  flex-shrink: 0;
+}
+
+/* New tab button */
+.tab-header__new-tab {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: var(--sitic-color-primary-500);
+  color: white;
+  border: none;
+  border-radius: var(--sitic-border-radius-full);
+  cursor: pointer;
+  font-size: var(--sitic-typography-font-size-xl);
+  font-weight: var(--sitic-typography-font-weight-bold);
+  line-height: 1;
+  transition: all var(--sitic-animation-duration-fast);
+  box-shadow: var(--sitic-shadow-sm);
+}
+
+.tab-header__new-tab:hover {
+  background: var(--sitic-color-primary-600);
+  box-shadow: var(--sitic-shadow-md);
+  transform: scale(1.05);
+}
+
+.tab-header__new-tab:active {
+  transform: scale(0.95);
+}
+
+.tab-header__new-tab:focus-visible {
+  outline: 2px solid var(--sitic-color-primary-500);
+  outline-offset: 2px;
+}
+
+/* Dark mode support */
+[data-theme="dark"] .tab-header {
+  background: var(--sitic-color-background-secondary);
+  border-bottom-color: var(--sitic-color-border-default);
+}
+
+[data-theme="dark"] .tab-header__tabs::-webkit-scrollbar-thumb {
+  background: var(--sitic-color-border-strong);
+}
+
+[data-theme="dark"] .tab-header__new-tab {
+  background: var(--sitic-color-primary-600);
+}
+
+[data-theme="dark"] .tab-header__new-tab:hover {
+  background: var(--sitic-color-primary-700);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .tab-header {
+    padding: var(--sitic-spacing-1);
+    min-height: 40px;
+  }
+
+  .tab-header__new-tab {
+    width: 28px;
+    height: 28px;
+    font-size: var(--sitic-typography-font-size-lg);
+  }
+}

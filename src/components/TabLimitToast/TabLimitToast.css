@@ -1,0 +1,93 @@
+/**
+ * TabLimitToast Styles
+ * Warning toast with SiticTheme tokens
+ */
+
+.tab-limit-toast {
+  position: fixed;
+  bottom: var(--sitic-spacing-6, 24px);
+  right: var(--sitic-spacing-6, 24px);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sitic-spacing-3, 12px);
+  min-width: 320px;
+  max-width: 480px;
+  padding: var(--sitic-spacing-4, 16px);
+  background: var(--sitic-color-semantic-warning-base, #ffc107);
+  color: var(--sitic-color-foreground-primary, #333333);
+  border-radius: var(--sitic-border-radius-md, 8px);
+  box-shadow: var(--sitic-shadow-lg, 0 10px 40px rgba(0, 0, 0, 0.2));
+  z-index: var(--sitic-z-index-toast, 9000);
+  animation: slideInFromRight var(--sitic-animation-duration-base, 300ms)
+    var(--sitic-animation-easing-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+@keyframes slideInFromRight {
+  from {
+    transform: translateX(calc(100% + var(--sitic-spacing-6, 24px)));
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.tab-limit-toast__icon {
+  font-size: var(--sitic-component-icon-lg, 24px);
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.tab-limit-toast__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sitic-spacing-1, 4px);
+}
+
+.tab-limit-toast__title {
+  font-size: var(--sitic-typography-font-size-base, 1rem);
+  font-weight: var(--sitic-typography-font-weight-semibold, 600);
+  margin: 0;
+}
+
+.tab-limit-toast__message {
+  font-size: var(--sitic-typography-font-size-sm, 0.875rem);
+  margin: 0;
+  color: var(--sitic-color-foreground-secondary, #666666);
+}
+
+.tab-limit-toast__close {
+  flex-shrink: 0;
+  padding: var(--sitic-spacing-1, 4px);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: var(--sitic-typography-font-size-lg, 1.125rem);
+  line-height: 1;
+  color: var(--sitic-color-foreground-secondary, #666666);
+  transition: color var(--sitic-animation-duration-fast, 150ms);
+}
+
+.tab-limit-toast__close:hover {
+  color: var(--sitic-color-foreground-primary, #333333);
+}
+
+/* Dark mode */
+[data-theme="dark"] .tab-limit-toast {
+  background: #ffb300;
+  color: #1a1a1a;
+}
+
+[data-theme="dark"] .tab-limit-toast__message {
+  color: #333333;
+}
+
+[data-theme="dark"] .tab-limit-toast__close {
+  color: #333333;
+}
+
+[data-theme="dark"] .tab-limit-toast__close:hover {
+  color: #000000;
+}

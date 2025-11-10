@@ -1,0 +1,133 @@
+/**
+ * Collapsible Panel Styles
+ * Accordion-style component for sidebar sections
+ */
+
+.collapsible-panel {
+  background: var(--sitic-color-background-secondary);
+  border: 1px solid var(--sitic-color-border-default);
+  border-radius: var(--sitic-border-radius-md);
+  margin-bottom: var(--sitic-spacing-4);
+  overflow: hidden;
+  transition: all var(--sitic-animation-duration-base) var(--sitic-animation-easing-default);
+}
+
+.collapsible-panel:hover {
+  border-color: var(--sitic-color-border-strong);
+}
+
+.collapsible-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--sitic-spacing-3) var(--sitic-spacing-4);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all var(--sitic-animation-duration-fast) var(--sitic-animation-easing-default);
+  font-family: var(--sitic-typography-font-family-primary);
+  color: var(--sitic-color-foreground-primary);
+}
+
+.collapsible-panel__header:hover {
+  background: var(--sitic-color-background-tertiary);
+}
+
+.collapsible-panel__header:active {
+  background: var(--sitic-color-border-default);
+}
+
+.collapsible-panel__title {
+  display: flex;
+  align-items: center;
+  gap: var(--sitic-spacing-2);
+  font-size: var(--sitic-typography-font-size-sm);
+  font-weight: var(--sitic-typography-font-weight-semibold);
+  color: var(--sitic-color-foreground-primary);
+}
+
+.collapsible-panel__icon {
+  font-size: var(--sitic-component-icon-md);
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.collapsible-panel__chevron {
+  font-size: var(--sitic-typography-font-size-xs);
+  color: var(--sitic-color-foreground-secondary);
+  transition: transform var(--sitic-animation-duration-base) var(--sitic-animation-easing-default);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+}
+
+.collapsible-panel--open .collapsible-panel__chevron {
+  transform: rotate(0deg);
+}
+
+.collapsible-panel:not(.collapsible-panel--open) .collapsible-panel__chevron {
+  transform: rotate(-90deg);
+}
+
+.collapsible-panel__content {
+  padding: 0 var(--sitic-spacing-4) var(--sitic-spacing-4);
+  animation: slideDown var(--sitic-animation-duration-base) var(--sitic-animation-easing-default);
+}
+
+/* Slide down animation */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    max-height: 2000px;
+    transform: translateY(0);
+  }
+}
+
+/* Focus styles for accessibility */
+.collapsible-panel__header:focus {
+  outline: 2px solid var(--sitic-color-primary-500);
+  outline-offset: -2px;
+}
+
+.collapsible-panel__header:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .collapsible-panel {
+    margin-bottom: var(--sitic-spacing-3);
+  }
+
+  .collapsible-panel__header {
+    padding: var(--sitic-spacing-2) var(--sitic-spacing-3);
+  }
+
+  .collapsible-panel__title {
+    font-size: var(--sitic-typography-font-size-xs);
+  }
+
+  .collapsible-panel__content {
+    padding: 0 var(--sitic-spacing-3) var(--sitic-spacing-3);
+  }
+}
+
+/* Dark mode support - handled by SiticTheme tokens */
+[data-theme="dark"] .collapsible-panel {
+  /* Tokens automatically adapt, no overrides needed */
+}
+
+/* Nested panels (if needed) */
+.collapsible-panel .collapsible-panel {
+  margin-top: var(--sitic-spacing-3);
+  border-radius: var(--sitic-border-radius-base);
+}

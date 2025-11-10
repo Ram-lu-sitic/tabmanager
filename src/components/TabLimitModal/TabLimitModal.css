@@ -1,0 +1,141 @@
+/**
+ * TabLimitModal Styles
+ * Blocking modal with SiticTheme tokens
+ */
+
+.tab-limit-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--sitic-z-index-modal, 10000);
+  animation: fadeIn var(--sitic-animation-duration-base, 300ms)
+    var(--sitic-animation-easing-default, ease-in-out);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.tab-limit-modal__backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+}
+
+.tab-limit-modal__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sitic-spacing-4, 16px);
+  max-width: 480px;
+  padding: var(--sitic-spacing-8, 32px);
+  background: var(--sitic-color-background-primary, #ffffff);
+  border-radius: var(--sitic-border-radius-lg, 12px);
+  box-shadow: var(--sitic-shadow-xl, 0 20px 60px rgba(0, 0, 0, 0.3));
+  text-align: center;
+  animation: slideUp var(--sitic-animation-duration-base, 300ms)
+    var(--sitic-animation-easing-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.tab-limit-modal__icon {
+  font-size: var(--sitic-component-icon-xl, 48px);
+  line-height: 1;
+}
+
+.tab-limit-modal__title {
+  margin: 0;
+  font-size: var(--sitic-typography-font-size-2xl, 1.5rem);
+  font-weight: var(--sitic-typography-font-weight-bold, 700);
+  color: var(--sitic-color-foreground-primary, #333333);
+}
+
+.tab-limit-modal__message {
+  margin: 0;
+  font-size: var(--sitic-typography-font-size-base, 1rem);
+  color: var(--sitic-color-foreground-secondary, #666666);
+  line-height: 1.6;
+}
+
+.tab-limit-modal__message strong {
+  color: var(--sitic-color-semantic-error-base, #dc3545);
+  font-weight: var(--sitic-typography-font-weight-semibold, 600);
+}
+
+.tab-limit-modal__actions {
+  display: flex;
+  gap: var(--sitic-spacing-3, 12px);
+  margin-top: var(--sitic-spacing-4, 16px);
+}
+
+.tab-limit-modal__button {
+  padding: var(--sitic-component-button-paddingY, 10px) var(--sitic-component-button-paddingX, 20px);
+  background: var(--sitic-color-primary-600, #667eea);
+  color: white;
+  border: none;
+  border-radius: var(--sitic-border-radius-md, 8px);
+  font-size: var(--sitic-typography-font-size-base, 1rem);
+  font-weight: var(--sitic-typography-font-weight-medium, 500);
+  cursor: pointer;
+  transition: all var(--sitic-animation-duration-fast, 150ms);
+}
+
+.tab-limit-modal__button:hover {
+  background: var(--sitic-color-primary-700, #5568d3);
+  transform: translateY(-1px);
+  box-shadow: var(--sitic-shadow-md, 0 4px 12px rgba(0, 0, 0, 0.15));
+}
+
+.tab-limit-modal__button:active {
+  transform: translateY(0);
+}
+
+/* Dark mode */
+[data-theme="dark"] .tab-limit-modal__content {
+  background: #27272a;
+}
+
+[data-theme="dark"] .tab-limit-modal__title {
+  color: #e4e4e7;
+}
+
+[data-theme="dark"] .tab-limit-modal__message {
+  color: #a1a1aa;
+}
+
+[data-theme="dark"] .tab-limit-modal__message strong {
+  color: #ef4444;
+}
+
+[data-theme="dark"] .tab-limit-modal__button {
+  background: #818cf8;
+}
+
+[data-theme="dark"] .tab-limit-modal__button:hover {
+  background: #6366f1;
+}

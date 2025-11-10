@@ -1,0 +1,70 @@
+{
+  "name": "@sitic-web/tab-manager",
+  "version": "0.1.0",
+  "description": "React library for managing distributed web applications through tabs with iframes and advanced split view functionality",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/style.css"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "dev": "vite --config vite.config.demo.ts",
+    "build": "tsc --project tsconfig.build.json && vite build",
+    "build:demo": "vite build --config vite.config.demo.ts",
+    "preview": "vite preview --config vite.config.demo.ts",
+    "typecheck": "tsc --noEmit",
+    "format": "biome format --write .",
+    "lint": "biome lint .",
+    "check": "biome check .",
+    "test": "bunx vitest run",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest --coverage",
+    "prepublishOnly": "bun run build"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "optionalDependencies": {
+    "@sitic-web/sitic-theme": "^1.0.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@vitejs/plugin-react": "^4.3.4",
+    "@vitest/coverage-v8": "^1.6.0",
+    "@vitest/ui": "^1.6.0",
+    "babel-plugin-react-compiler": "^19.1.0-rc.3",
+    "jsdom": "^26.0.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "typescript": "^5.9.3",
+    "vite": "^5.1.6",
+    "vitest": "^1.6.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://ferre.gitea.com/SiticWeb/tab-manager.git"
+  },
+  "keywords": ["react", "tabs", "iframe", "split-view", "drag-drop", "tab-manager", "sitic"],
+  "author": "SITIC Team",
+  "license": "MIT",
+  "publishConfig": {
+    "registry": "https://ferre.gitea.com/api/packages/SiticWeb/npm/"
+  },
+  "dependencies": {
+    "zustand": "^5.0.8"
+  }
+}

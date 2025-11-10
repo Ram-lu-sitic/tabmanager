@@ -1,0 +1,312 @@
+/**
+ * Virtualization Panel Styles - Compact Sidebar Version
+ */
+
+.virtualization-panel-compact {
+  background: var(--color-bg-secondary, #f8f9fa);
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 16px;
+  border: 1px solid var(--color-border, #e0e0e0);
+}
+
+.virtualization-panel-compact__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.virtualization-panel-compact__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary, #111827);
+}
+
+.virtualization-panel-compact__badge {
+  font-size: 10px;
+  padding: 2px 6px;
+  background: #3b82f6;
+  color: white;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.virtualization-panel-compact__control {
+  margin-bottom: 12px;
+}
+
+.virtualization-panel-compact__toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-secondary, #6b7280);
+}
+
+.virtualization-panel-compact__toggle input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.virtualization-panel-compact__config {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.virtualization-panel-compact__label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--color-text-secondary, #6b7280);
+}
+
+.virtualization-panel-compact__label input[type="number"] {
+  width: 60px;
+  padding: 4px 6px;
+  border: 1px solid var(--color-border, #e0e0e0);
+  border-radius: 4px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.virtualization-panel-compact__label input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #f3f4f6;
+}
+
+.virtualization-panel-compact__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.virtualization-panel-compact__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px;
+  background: white;
+  border-radius: 6px;
+  border: 1px solid var(--color-border, #e0e0e0);
+}
+
+.virtualization-panel-compact__stat--active {
+  background: #ecfdf5;
+  border-color: #10b981;
+}
+
+.virtualization-panel-compact__stat--virtualized {
+  background: #eff6ff;
+  border-color: #3b82f6;
+}
+
+.virtualization-panel-compact__stat--inactive {
+  background: #fef3c7;
+  border-color: #f59e0b;
+}
+
+.virtualization-panel-compact__stat-label {
+  font-size: 10px;
+  color: var(--color-text-tertiary, #9ca3af);
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.virtualization-panel-compact__stat-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text-primary, #111827);
+}
+
+.virtualization-panel-compact__actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.virtualization-panel-compact__btn {
+  padding: 6px 8px;
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 500;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.virtualization-panel-compact__btn--small {
+  padding: 6px 4px;
+  font-size: 10px;
+}
+
+.virtualization-panel-compact__btn:hover:not(:disabled) {
+  background: #2563eb;
+  transform: translateY(-1px);
+}
+
+.virtualization-panel-compact__btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.virtualization-panel-compact__btn--warning {
+  background: #f59e0b;
+}
+
+.virtualization-panel-compact__btn--warning:hover:not(:disabled) {
+  background: #d97706;
+}
+
+.virtualization-panel-compact__btn--success {
+  background: #10b981;
+}
+
+.virtualization-panel-compact__btn--success:hover:not(:disabled) {
+  background: #059669;
+}
+
+.virtualization-panel-compact__tabs {
+  margin-bottom: 12px;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.virtualization-panel-compact__tabs-header {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-secondary, #6b7280);
+  margin-bottom: 6px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--color-border, #e0e0e0);
+}
+
+.virtualization-panel-compact__tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  margin-bottom: 4px;
+  background: white;
+  border: 1px solid var(--color-border, #e0e0e0);
+  border-radius: 4px;
+  font-size: 11px;
+  transition: all 0.2s;
+}
+
+.virtualization-panel-compact__tab:hover {
+  border-color: #3b82f6;
+}
+
+.virtualization-panel-compact__tab--active {
+  border-left: 2px solid #10b981;
+}
+
+.virtualization-panel-compact__tab--sleeping {
+  border-left: 2px solid #6b7280;
+  opacity: 0.7;
+}
+
+.virtualization-panel-compact__tab--virtualized {
+  border-left: 2px solid #3b82f6;
+  background: #f0f9ff;
+}
+
+.virtualization-panel-compact__tab-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.virtualization-panel-compact__tab-title {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--color-text-primary, #111827);
+  font-size: 11px;
+}
+
+.virtualization-panel-compact__tab-time {
+  font-size: 10px;
+  color: var(--color-text-tertiary, #9ca3af);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.virtualization-panel-compact__info {
+  padding: 8px;
+  background: #fef3c7;
+  border-radius: 4px;
+  border: 1px solid #fbbf24;
+}
+
+.virtualization-panel-compact__info small {
+  font-size: 10px;
+  line-height: 1.4;
+  color: #78350f;
+  display: block;
+}
+
+.virtualization-panel-compact__info strong {
+  font-weight: 600;
+  color: #78350f;
+}
+
+/* Scrollbar styling */
+.virtualization-panel-compact__tabs::-webkit-scrollbar {
+  width: 4px;
+}
+
+.virtualization-panel-compact__tabs::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.virtualization-panel-compact__tabs::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.virtualization-panel-compact__tabs::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Dark mode support */
+[data-theme="dark"] .virtualization-panel-compact {
+  background: #1f2937;
+  border-color: #374151;
+}
+
+[data-theme="dark"] .virtualization-panel-compact__stat {
+  background: #111827;
+  border-color: #374151;
+}
+
+[data-theme="dark"] .virtualization-panel-compact__tab {
+  background: #111827;
+  border-color: #374151;
+}
+
+[data-theme="dark"] .virtualization-panel-compact__label input {
+  background: #111827;
+  border-color: #374151;
+  color: #f9fafb;
+}
+
+[data-theme="dark"] .virtualization-panel-compact__info {
+  background: #422006;
+  border-color: #78350f;
+}

@@ -1,0 +1,111 @@
+/**
+ * IFrameWrapper Styles
+ */
+
+.iframe-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  background: var(--sitic-color-background-primary);
+}
+
+/* IFrame */
+.iframe-wrapper__frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+/* Loading State */
+.iframe-wrapper__loading {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--sitic-color-background-primary);
+  z-index: var(--sitic-z-index-modal);
+}
+
+.iframe-wrapper__spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--sitic-color-border-default);
+  border-top-color: var(--sitic-color-primary-500);
+  border-radius: 50%;
+  animation: iframe-spinner 0.8s linear infinite;
+}
+
+@keyframes iframe-spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.iframe-wrapper__loading-text {
+  margin-top: var(--sitic-spacing-4);
+  color: var(--sitic-color-foreground-secondary);
+  font-size: var(--sitic-typography-font-size-base);
+}
+
+/* Error State */
+.iframe-wrapper__error {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sitic-spacing-8);
+  background: var(--sitic-color-background-primary);
+  text-align: center;
+  z-index: var(--sitic-z-index-modal);
+}
+
+.iframe-wrapper__error-icon {
+  font-size: 48px;
+  margin-bottom: var(--sitic-spacing-4);
+}
+
+.iframe-wrapper__error-title {
+  margin: 0 0 var(--sitic-spacing-2) 0;
+  color: var(--sitic-color-semantic-error-base);
+  font-size: var(--sitic-typography-font-size-xl);
+  font-weight: var(--sitic-typography-font-weight-semibold);
+}
+
+.iframe-wrapper__error-message {
+  margin: 0 0 var(--sitic-spacing-2) 0;
+  color: var(--sitic-color-foreground-primary);
+  font-size: var(--sitic-typography-font-size-base);
+}
+
+.iframe-wrapper__error-url {
+  margin: 0;
+  color: var(--sitic-color-foreground-tertiary);
+  font-size: var(--sitic-typography-font-size-sm);
+  font-family: var(--sitic-typography-font-family-mono);
+  word-break: break-all;
+}
+
+/* Dark mode support */
+[data-theme="dark"] .iframe-wrapper {
+  background: var(--sitic-color-background-primary);
+}
+
+[data-theme="dark"] .iframe-wrapper__loading {
+  background: var(--sitic-color-background-primary);
+}
+
+[data-theme="dark"] .iframe-wrapper__error {
+  background: var(--sitic-color-background-primary);
+}

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventario - SITIC</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      color: #333;
+      padding: 2rem;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      padding: 2rem;
+    }
+
+    h1 {
+      color: #f5576c;
+      margin-bottom: 0.5rem;
+      font-size: 2rem;
+    }
+
+    .subtitle {
+      color: #666;
+      margin-bottom: 2rem;
+      font-size: 0.9rem;
+    }
+
+    .search-bar {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .search-bar input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      border: 2px solid #e9ecef;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    .search-bar input:focus {
+      outline: none;
+      border-color: #f5576c;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      color: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .stat-card h3 {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-card .value {
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .product-card {
+      background: white;
+      border: 2px solid #e9ecef;
+      border-radius: 8px;
+      padding: 1.5rem;
+      transition: all 0.2s;
+    }
+
+    .product-card:hover {
+      border-color: #f5576c;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(245, 87, 108, 0.2);
+    }
+
+    .product-code {
+      color: #6c757d;
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-stock {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .stock-badge {
+      padding: 0.25rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .stock-badge.high {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .stock-badge.medium {
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    .stock-badge.low {
+      background: #f8d7da;
+      color: #721c24;
+    }
+
+    .product-price {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #f5576c;
+      margin-top: 0.75rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 2rem;
+    }
+
+    button {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: #f5576c;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #e4465a;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 8px rgba(245, 87, 108, 0.3);
+    }
+
+    .btn-secondary {
+      background: #6c757d;
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: #5a6268;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📦 Módulo de Inventario</h1>
+    <p class="subtitle">Sistema Integrado de Gestión Empresarial - SITIC</p>
+
+    <div class="search-bar">
+      <input type="text" placeholder="Buscar productos por código, nombre o categoría...">
+      <button class="btn-primary">🔍 Buscar</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <h3>Productos Totales</h3>
+        <div class="value">1,248</div>
+      </div>
+      <div class="stat-card">
+        <h3>Valor Total</h3>
+        <div class="value">$186,500</div>
+      </div>
+      <div class="stat-card">
+        <h3>Stock Bajo</h3>
+        <div class="value">18</div>
+      </div>
+      <div class="stat-card">
+        <h3>Sin Stock</h3>
+        <div class="value">3</div>
+      </div>
+    </div>
+
+    <h2 style="margin-top: 2rem; margin-bottom: 1rem; color: #333;">Productos Destacados</h2>
+
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-code">SKU: PROD-001</div>
+        <div class="product-name">Laptop Dell Inspiron 15</div>
+        <div class="product-stock">
+          <span>Stock:</span>
+          <span class="stock-badge high">45 unidades</span>
+        </div>
+        <div class="product-price">$850.00</div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-code">SKU: PROD-002</div>
+        <div class="product-name">Mouse Logitech MX Master</div>
+        <div class="product-stock">
+          <span>Stock:</span>
+          <span class="stock-badge medium">12 unidades</span>
+        </div>
+        <div class="product-price">$99.99</div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-code">SKU: PROD-003</div>
+        <div class="product-name">Teclado Mecánico Corsair</div>
+        <div class="product-stock">
+          <span>Stock:</span>
+          <span class="stock-badge low">3 unidades</span>
+        </div>
+        <div class="product-price">$149.50</div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-code">SKU: PROD-004</div>
+        <div class="product-name">Monitor Samsung 27"</div>
+        <div class="product-stock">
+          <span>Stock:</span>
+          <span class="stock-badge high">28 unidades</span>
+        </div>
+        <div class="product-price">$320.00</div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-code">SKU: PROD-005</div>
+        <div class="product-name">Webcam Logitech C920</div>
+        <div class="product-stock">
+          <span>Stock:</span>
+          <span class="stock-badge medium">15 unidades</span>
+        </div>
+        <div class="product-price">$79.99</div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-code">SKU: PROD-006</div>
+        <div class="product-name">Auriculares Sony WH-1000XM4</div>
+        <div class="product-stock">
+          <span>Stock:</span>
+          <span class="stock-badge high">32 unidades</span>
+        </div>
+        <div class="product-price">$349.99</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-primary" onclick="alert('Agregando nuevo producto...')">➕ Nuevo Producto</button>
+      <button class="btn-secondary" onclick="alert('Generando reporte de inventario...')">📊 Reporte</button>
+      <button class="btn-secondary" onclick="alert('Exportando inventario...')">💾 Exportar</button>
+    </div>
+  </div>
+
+  <script>
+    // Simulate loading state
+    console.log('Módulo de Inventario cargado correctamente');
+
+    // Notify parent that we're ready
+    window.addEventListener('load', () => {
+      if (window.parent !== window) {
+        window.parent.postMessage({ type: 'MODULE_READY', module: 'inventario' }, '*');
+      }
+    });
+
+    // Listen for messages from parent
+    window.addEventListener('message', (event) => {
+      console.log('Mensaje recibido en Inventario:', event.data);
+
+      if (event.data.type === 'UPDATE_TOKEN') {
+        console.log('Token actualizado:', event.data.token);
+      }
+
+      if (event.data.type === 'REFRESH_DATA') {
+        console.log('Refrescando datos de inventario...');
+      }
+    });
+  </script>
+</body>
+</html>

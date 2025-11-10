@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facturación - SITIC</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #333;
+      padding: 2rem;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      padding: 2rem;
+    }
+
+    h1 {
+      color: #667eea;
+      margin-bottom: 0.5rem;
+      font-size: 2rem;
+    }
+
+    .subtitle {
+      color: #666;
+      margin-bottom: 2rem;
+      font-size: 0.9rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .stat-card h3 {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-card .value {
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    .invoices-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 2rem;
+    }
+
+    .invoices-table th {
+      background: #f8f9fa;
+      padding: 1rem;
+      text-align: left;
+      font-weight: 600;
+      color: #495057;
+      border-bottom: 2px solid #dee2e6;
+    }
+
+    .invoices-table td {
+      padding: 1rem;
+      border-bottom: 1px solid #dee2e6;
+    }
+
+    .invoices-table tr:hover {
+      background: #f8f9fa;
+    }
+
+    .status {
+      padding: 0.25rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .status.paid {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .status.pending {
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    .status.overdue {
+      background: #f8d7da;
+      color: #721c24;
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 2rem;
+    }
+
+    button {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: #667eea;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #5568d3;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+    }
+
+    .btn-secondary {
+      background: #6c757d;
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: #5a6268;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📊 Módulo de Facturación</h1>
+    <p class="subtitle">Sistema Integrado de Gestión Empresarial - SITIC</p>
+
+    <div class="stats">
+      <div class="stat-card">
+        <h3>Facturas del Mes</h3>
+        <div class="value">142</div>
+      </div>
+      <div class="stat-card">
+        <h3>Total Facturado</h3>
+        <div class="value">$48,325</div>
+      </div>
+      <div class="stat-card">
+        <h3>Pendientes de Pago</h3>
+        <div class="value">23</div>
+      </div>
+      <div class="stat-card">
+        <h3>Vencidas</h3>
+        <div class="value">5</div>
+      </div>
+    </div>
+
+    <h2 style="margin-top: 2rem; margin-bottom: 1rem; color: #333;">Facturas Recientes</h2>
+
+    <table class="invoices-table">
+      <thead>
+        <tr>
+          <th>N° Factura</th>
+          <th>Cliente</th>
+          <th>Fecha</th>
+          <th>Monto</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>#FAC-2025-001</td>
+          <td>Empresa ABC S.A.</td>
+          <td>15/01/2025</td>
+          <td>$2,450.00</td>
+          <td><span class="status paid">Pagada</span></td>
+        </tr>
+        <tr>
+          <td>#FAC-2025-002</td>
+          <td>Comercial XYZ Ltda.</td>
+          <td>16/01/2025</td>
+          <td>$1,830.50</td>
+          <td><span class="status pending">Pendiente</span></td>
+        </tr>
+        <tr>
+          <td>#FAC-2025-003</td>
+          <td>Distribuidora Norte</td>
+          <td>10/01/2025</td>
+          <td>$5,200.00</td>
+          <td><span class="status overdue">Vencida</span></td>
+        </tr>
+        <tr>
+          <td>#FAC-2025-004</td>
+          <td>Tecnología Avanzada</td>
+          <td>18/01/2025</td>
+          <td>$3,120.75</td>
+          <td><span class="status paid">Pagada</span></td>
+        </tr>
+        <tr>
+          <td>#FAC-2025-005</td>
+          <td>Servicios Integrales</td>
+          <td>19/01/2025</td>
+          <td>$890.25</td>
+          <td><span class="status pending">Pendiente</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="actions">
+      <button class="btn-primary" onclick="alert('Creando nueva factura...')">➕ Nueva Factura</button>
+      <button class="btn-secondary" onclick="alert('Generando reporte...')">📄 Generar Reporte</button>
+      <button class="btn-secondary" onclick="alert('Exportando datos...')">💾 Exportar</button>
+    </div>
+  </div>
+
+  <script>
+    // Helper to generate message ID
+    function generateMessageId() {
+      return `msg_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+    }
+
+    // Helper to send message to parent
+    function sendToParent(type, payload, tabId) {
+      if (window.parent !== window) {
+        const message = {
+          type,
+          tabId: tabId || 'unknown',
+          payload,
+          timestamp: Date.now(),
+          messageId: generateMessageId()
+        };
+        window.parent.postMessage(message, '*');
+        console.log('[Facturación] Sent to parent:', message);
+      }
+    }
+
+    // State
+    let currentTabId = null;
+    let authToken = null;
+    let isLocked = false;
+
+    // Simulate loading state
+    console.log('[Facturación] Módulo cargado correctamente');
+
+    // Notify parent that we're ready
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        sendToParent('READY', {
+          appName: 'Facturación',
+          version: '1.0.0'
+        });
+      }, 500);
+    });
+
+    // Listen for messages from parent
+    window.addEventListener('message', (event) => {
+      const msg = event.data;
+      console.log('[Facturación] Received:', msg);
+
+      if (!msg || !msg.type) return;
+
+      currentTabId = msg.tabId;
+
+      switch (msg.type) {
+        case 'INIT':
+          console.log('[Facturación] Initialized with config:', msg.payload);
+          authToken = msg.payload?.token;
+          break;
+
+        case 'UPDATE_TOKEN':
+          authToken = msg.payload?.token;
+          console.log('[Facturación] Token updated:', authToken);
+          alert(`Token actualizado: ${authToken}`);
+          break;
+
+        case 'PING':
+          sendToParent('PONG', {}, currentTabId);
+          break;
+
+        case 'SEND_DATA':
+          console.log('[Facturación] Data received:', msg.payload);
+          alert(`Datos recibidos: ${JSON.stringify(msg.payload)}`);
+          break;
+
+        case 'CAPTURE_STATE':
+          // Send current state before virtualization
+          sendToParent('RESTORE_STATE', {
+            state: {
+              currentPage: 'invoices',
+              filters: {},
+              lastUpdate: Date.now()
+            }
+          }, currentTabId);
+          break;
+
+        case 'RESTORE_STATE':
+          // Restore state after devirtualization
+          console.log('[Facturación] Restoring state:', msg.payload);
+          break;
+
+        default:
+          console.log('[Facturación] Unknown message type:', msg.type);
+      }
+    });
+
+    // Add interactive buttons
+    function lockTab() {
+      if (!isLocked) {
+        sendToParent('LOCK_TAB', {
+          reason: 'User requested lock'
+        }, currentTabId);
+        isLocked = true;
+        alert('Tab bloqueada - No se puede virtualizar ni dormir');
+      }
+    }
+
+    function unlockTab() {
+      if (isLocked) {
+        sendToParent('UNLOCK_TAB', {}, currentTabId);
+        isLocked = false;
+        alert('Tab desbloqueada');
+      }
+    }
+
+    function requestData() {
+      sendToParent('REQUEST_DATA', {
+        dataType: 'invoices',
+        params: { month: 'current' }
+      }, currentTabId);
+    }
+
+    function sendError() {
+      sendToParent('ERROR', {
+        message: 'Simulated error',
+        code: 'ERR_TEST',
+        stack: new Error().stack
+      }, currentTabId);
+    }
+  </script>
+
+  <style>
+    .messaging-controls {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background: #f8f9fa;
+      border-radius: 8px;
+    }
+
+    .messaging-controls h3 {
+      margin-bottom: 1rem;
+      color: #495057;
+    }
+
+    .messaging-controls .btn-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .messaging-controls button {
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    .btn-success {
+      background: #28a745;
+      color: white;
+    }
+
+    .btn-success:hover {
+      background: #218838;
+    }
+
+    .btn-warning {
+      background: #ffc107;
+      color: #212529;
+    }
+
+    .btn-warning:hover {
+      background: #e0a800;
+    }
+
+    .btn-danger {
+      background: #dc3545;
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #c82333;
+    }
+
+    .btn-info {
+      background: #17a2b8;
+      color: white;
+    }
+
+    .btn-info:hover {
+      background: #138496;
+    }
+  </style>
+
+  <div class="container">
+    <div class="messaging-controls">
+      <h3>🔌 PostMessage Testing</h3>
+      <div class="btn-group">
+        <button class="btn-success" onclick="lockTab()">🔒 Lock Tab</button>
+        <button class="btn-warning" onclick="unlockTab()">🔓 Unlock Tab</button>
+        <button class="btn-info" onclick="requestData()">📥 Request Data</button>
+        <button class="btn-danger" onclick="sendError()">⚠️ Send Error</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
