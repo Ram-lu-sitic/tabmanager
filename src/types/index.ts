@@ -4,8 +4,7 @@
  */
 
 // Re-export all types from submodules
-export type { Tab, TabConfig, TabState } from './tab'
-export type { SplitViewTab } from './splitView'
+export type { Tab, TabType, TabConfig, TabState, SplitViewTabConfig } from './tab'
 export type {
   TabManagerConfig,
   Shortcuts,
@@ -14,7 +13,6 @@ export type {
   PersistenceConfig,
   VirtualizationConfig,
 } from './config'
-export type { TabMessage } from './messages'
 
 // Result Pattern Types
 export type {

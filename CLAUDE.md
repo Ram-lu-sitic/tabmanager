@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ### Key Concept
 
-Each module is a separate distributed application with its own URL, loaded into an iframe within tabs managed by TabManager. Users can have up to 20 tabs open simultaneously, organize them via drag & drop, create split views, and maintain bidirectional communication between the main layout and the applications.
+Each module is a separate distributed application with its own URL, loaded into an iframe within tabs managed by TabManager. Users can have up to 20 tabs open simultaneously, organize them via drag & drop, and create split views.
 
 The library features an intelligent **three-state system** for tab lifecycle management:
 - **Active**: Tab is visible and fully functional
@@ -327,13 +327,6 @@ TabManager/
 │   │   │   ├── tabManagerUtils.ts          # 120 lines - Pure functions
 │   │   │   ├── types.ts
 │   │   │   └── index.ts
-│   │   ├── useIFrameMessaging/
-│   │   │   ├── useIFrameMessaging.ts       # 100 lines
-│   │   │   ├── messageValidator.ts         # 80 lines
-│   │   │   ├── messageQueue.ts             # 90 lines
-│   │   │   ├── messagingUtils.ts           # 70 lines
-│   │   │   ├── types.ts
-│   │   │   └── index.ts
 │   │   ├── useTabDragDrop/
 │   │   │   ├── useTabDragDrop.ts           # 90 lines
 │   │   │   ├── useDragHandlers.ts          # 110 lines
@@ -392,7 +385,6 @@ TabManager/
 │   │   ├── tab.ts                          # 60 lines
 │   │   ├── splitView.ts                    # 50 lines
 │   │   ├── config.ts                       # 70 lines
-│   │   ├── messages.ts                     # 40 lines
 │   │   └── index.ts                        # Re-exports
 │   │
 │   └── index.ts                            # Main library export
@@ -472,48 +464,7 @@ TabManager/
 - Visual overlays during drag operations
 - Drop zone detection for split creation
 
-### 4. PostMessage Communication
-
-**Architecture Decision:**
-The library acts as a **message proxy** between the main layout and iframes:
-
-```
-Layout (consumer)
-    ↕ Props/callbacks
-TabManager (library) → Manages <iframe>
-    ↕ postMessage API
-Application inside iframe
-```
-
-**Security:**
-- Origin validation (whitelist)
-- Message format validation
-- Configurable sandbox attributes per tab
-- Timeout and retry mechanism
-
-**Use Case Example:**
-Layout sends auth token to module when iframe loads, module can request data refresh, communicate locked state (to prevent sleeping/virtualizing), etc.
-
-**Virtualized Tab Behavior:**
-When attempting to send a message to a virtualized tab:
-1. Tab is automatically re-created from saved state
-2. Message is queued during re-creation
-3. Once iframe loads, queued messages are sent
-4. Consumer receives callback when tab is restored
-
-```typescript
-// Example: Sending message to potentially virtualized tab
-tabManager.sendMessage(tabId, { type: 'UPDATE_TOKEN', token: newToken })
-
-// Library handles restoration automatically:
-// 1. Detects tab is virtualized
-// 2. Re-creates iframe from savedState
-// 3. Waits for load event
-// 4. Sends queued message
-// 5. Fires onTabRestored callback
-```
-
-### 5. Tab Manager Modal
+### 4. Tab Manager Modal
 
 Visual administration interface showing:
 - Grid of thumbnail cards for all tabs
@@ -523,7 +474,7 @@ Visual administration interface showing:
 - Drag & drop for reorganization
 - "Close all except this" by dragging down
 
-### 6. Tab States & Virtualization System
+### 5. Tab States & Virtualization System
 
 **Three-State Lifecycle:**
 
@@ -532,7 +483,6 @@ Visual administration interface showing:
 │                     ACTIVE                          │
 │  - Iframe rendered & visible                        │
 │  - Fully functional                                 │
-│  - PostMessage enabled                              │
 │  - User can interact                                │
 └──────────────┬──────────────────────────────────────┘
                │ User switches to another tab
@@ -541,7 +491,6 @@ Visual administration interface showing:
 │                    SLEEPING                         │
 │  - Iframe in DOM (display: none)                    │
 │  - JavaScript paused (browser-dependent)            │
-│  - No PostMessage available                         │
 │  - Instant restore on activation                    │
 │  - Visual indicator: Clock icon + opacity           │
 └──────────────┬──────────────────────────────────────┘
@@ -553,7 +502,6 @@ Visual administration interface showing:
 │  - State captured & saved:                          │
 │    • URL, scroll position                           │
 │    • Screenshot for thumbnail                       │
-│    • Metadata from app (via postMessage)            │
 │  - Visual indicator: Cloud icon + opacity           │
 │  - Re-creates when reactivated                      │
 └──────────────┬──────────────────────────────────────┘
@@ -567,13 +515,12 @@ Visual administration interface showing:
 **Virtualization Triggers:**
 - After configurable inactivity timeout (default: 10 minutes)
 - When `maxActiveTabs` limit is exceeded
-- Never for: active tab, tabs in visible split view, pinned tabs (if configured), tabs with Session Service lock
+- Never for: active tab, tabs in visible split view, pinned tabs (if configured)
 
 **State Capture (before virtualization):**
 - Current iframe URL
 - Scroll position (if accessible via CORS)
 - Screenshot/thumbnail for Tab Manager modal
-- Application metadata sent via postMessage
 - Timestamp of last activity
 
 **State Restoration (when reactivated):**
@@ -581,8 +528,7 @@ Visual administration interface showing:
 2. Show loading indicator
 3. Wait for iframe load event
 4. Restore scroll position (if available)
-5. Send saved metadata to app via postMessage
-6. Mark tab as Active
+5. Mark tab as Active
 
 **Configuration:**
 ```typescript
@@ -599,15 +545,13 @@ virtualization: {
 - Currently active tab (obviously)
 - All tabs in currently visible split view
 - Pinned tabs (if `excludePinned: true`)
-- Tabs with active lock from Session Service Context (WebSocket)
 
 **Performance Impact:**
 - Reduces memory usage significantly (10-20 tabs → only 5-10 in DOM)
 - Slight delay on reactivation (iframe reload time)
 - Screenshot capture can be expensive (optional)
-- State restoration depends on app cooperation via postMessage
 
-### 7. Keyboard Shortcuts
+### 6. Keyboard Shortcuts
 
 **Default Shortcuts (configurable):**
 - `Ctrl+Alt+T` - New tab
@@ -619,7 +563,7 @@ virtualization: {
 
 Consumer can override all shortcuts via config.
 
-### 8. Tab Limits & Notifications
+### 7. Tab Limits & Notifications
 
 **Warning System:**
 - 75% of max tabs: Show warning toast (SiticTheme component)
@@ -990,7 +934,7 @@ Located in `biome.json`:
 ### Coverage Requirements
 
 - **Minimum 80%** overall coverage
-- **100%** for critical hooks (useTabManager, useIFrameMessaging)
+- **100%** for critical hooks (useTabManager)
 - Each file should have corresponding test file
 
 ### Test Types
@@ -1015,20 +959,16 @@ Tests mirror the `src/` structure:
 tests/
 ├── unit/
 │   ├── hooks/
-│   │   ├── useTabManager/
-│   │   │   ├── useTabOperations.test.ts
-│   │   │   ├── useTabLimits.test.ts
-│   │   │   └── useTabSleeping.test.ts
-│   │   └── useIFrameMessaging/
-│   │       ├── messageValidator.test.ts
-│   │       └── messageQueue.test.ts
+│   │   └── useTabManager/
+│   │       ├── useTabOperations.test.ts
+│   │       ├── useTabLimits.test.ts
+│   │       └── useTabSleeping.test.ts
 │   └── utils/
 │       ├── persistence/
 │       │   ├── sessionStorage.test.ts
 │       │   └── localStorage.test.ts
 │       └── validators/
-│           ├── urlValidator.test.ts
-│           └── originValidator.test.ts
+│           └── urlValidator.test.ts
 └── components/
     ├── Tab.test.tsx
     ├── TabHeader.test.tsx
@@ -1315,46 +1255,41 @@ If a file approaches 200 lines:
 
 **Note:** Comprehensive unit tests for Phase 2 utilities deferred to dedicated testing sprint
 
-### Phase 3: Communication (Días 10-11)
-- useIFrameMessaging with virtualized tab support
-- Message queue for virtualized tabs
-- Auto-restoration on message send
-
-### Phase 4: Split View (Días 12-14)
+### Phase 3: Split View (Días 10-12)
 - SplitView components with virtualization awareness
 - Immunity for visible split view tabs
 
-### Phase 5: Drag & Drop (Días 15-17)
+### Phase 4: Drag & Drop (Días 13-15)
 - Pragmatic Drag & Drop integration
 - Drop zones and visual feedback
 
-### Phase 6: Tab Manager Modal (Días 18-20)
+### Phase 5: Tab Manager Modal (Días 16-18)
 - Modal with thumbnail grid
 - Visual indicators for virtualized tabs (cloud icon)
 - Drag & drop within modal
 
-### Phase 7: Advanced Features (Días 21-22)
+### Phase 6: Advanced Features (Días 19-20)
 - Keyboard shortcuts
 - Swipe gestures (mobile)
 - Dark mode support
 
-### Phase 8: Polish (Días 23-24)
+### Phase 7: Polish (Días 21-22)
 - Animations and transitions
 - Error boundaries
 - Loading states
 - Toast notifications
 
-### Phase 9: Demo & Documentation (Días 25-27)
+### Phase 8: Demo & Documentation (Días 23-25)
 - Demo app with all features
 - Storybook stories
 - Docusaurus documentation
 
-### Phase 10: Build & CI/CD (Día 28)
+### Phase 9: Build & CI/CD (Día 26)
 - Final build configuration
 - Drone CI setup
 - Publishing to Gitea registry
 
-### Phase 11: SiticTheme Design Integration (Días 29-35) - ⚠️ NEW PHASE
+### Phase 10: SiticTheme Design Integration (Días 27-33) - ⚠️ NEW PHASE
 **Status:** ⏳ Deferred until all components are complete
 
 **Context & Rationale:**
@@ -1362,7 +1297,7 @@ During initial development, custom components were built from scratch (tabs, but
 
 This phase migrates custom implementations to native SiticTheme components while maintaining all functionality.
 
-**Day 29-30: Component Migration**
+**Day 27-28: Component Migration**
 - Replace custom Tab components with SiticTheme tabs
   - Current: Custom `Tab.tsx`, `TabHeader.tsx` with manual CSS
   - Target: Use `window.SiticTheme.tabs` JavaScript API
@@ -1373,13 +1308,13 @@ This phase migrates custom implementations to native SiticTheme components while
   - `NewTabButton` - Use SiticTheme primary button
   - Modal buttons - Use SiticTheme button variants
 
-**Day 31-32: Modal & Toast Migration**
+**Day 29-30: Modal & Toast Migration**
 - Migrate `TabLimitModal.tsx` to SiticTheme modal structure
 - Migrate `TabManagerModal.tsx` (Phase 6 component)
 - Migrate `TabLimitToast.tsx` to SiticTheme notifications
 - Use SiticTheme overlay, focus trap, and animations
 
-**Day 33-34: CSS Token Conversion**
+**Day 31-32: CSS Token Conversion**
 - Audit all `.css` files for hardcoded values
 - Replace with SiticTheme tokens:
   - Colors: `#3f3f46` → `var(--sitic-color-background-tertiary)`
@@ -1388,7 +1323,7 @@ This phase migrates custom implementations to native SiticTheme components while
   - Shadows, borders, border radius, animations
 - Test dark mode thoroughly
 
-**Day 35: Testing & Verification**
+**Day 33: Testing & Verification**
 - Visual regression testing (compare before/after)
 - Test all component states (hover, active, disabled, error)
 - Verify accessibility (keyboard navigation, screen readers)
@@ -1410,9 +1345,109 @@ SiticTheme is jQuery-based, project is React. Solution: Use hooks to initialize 
 - ✅ All functionality preserved (no regressions)
 - ✅ Visual consistency with SITIC ecosystem
 
-**Estimated Total Time:** 35-37 days
-- Original phases 0-10: 28 days
-- Phase 11 (SiticTheme Design): 7 days
+### Phase 11: Communication Library Integration (Días 34-38) - 📡 NEW PHASE
+**Status:** ⏳ To be implemented after all core functionality is complete
+
+**Context & Rationale:**
+The communication functionality (postMessage bidirectional communication between TabManager and iframes) has been moved to a separate dedicated library. This phase integrates that external library into TabManager to enable full bidirectional communication capabilities while keeping the communication logic decoupled and reusable across different projects.
+
+**Why Separate Library:**
+- ✅ **Reusability**: Communication logic can be used in other SITIC projects
+- ✅ **Separation of Concerns**: TabManager focuses on tab lifecycle, external lib handles messaging
+- ✅ **Independent Development**: Communication features can evolve independently
+- ✅ **Smaller Bundle**: Consumers can optionally include communication if needed
+- ✅ **Testing**: Communication logic can be tested in isolation
+
+**Day 34-35: Library Integration & Adapter Layer**
+- Install/configure the external communication library (e.g., `@sitic-web/iframe-messaging`)
+- Create adapter layer in TabManager:
+  - `src/adapters/communicationAdapter.ts` - Bridge between TabManager and messaging lib
+  - Map TabManager events to messaging library events
+  - Handle iframe registration/unregistration
+- Update `useIFrameLifecycle` to initialize communication on iframe mount
+- Create React hook wrapper: `useCommunication(tabId)` for consumer API
+
+**Day 36: Virtualization & Communication Integration**
+- Implement message queuing for virtualized tabs
+  - Queue messages sent to virtualized tabs
+  - Auto-restore tab when message is sent
+  - Flush queued messages after tab restoration
+- Update virtualization logic to capture communication state
+- Test virtualization with active communication
+
+**Day 37: Consumer API & Examples**
+- Expose communication API through `useTabManager` hook:
+  ```typescript
+  const { sendMessage, subscribe } = useTabManager()
+
+  // Send message to tab
+  sendMessage(tabId, { type: 'UPDATE_TOKEN', token: newToken })
+
+  // Subscribe to messages from tabs
+  subscribe('DATA_REQUEST', (message) => {
+    console.log('Tab requested data:', message.payload)
+  })
+  ```
+- Update TypeScript types to include messaging interfaces
+- Create demo examples showing bidirectional communication
+
+**Day 38: Testing & Documentation**
+- Write integration tests for communication scenarios
+- Test message security (origin validation, format validation)
+- Document communication API in Docusaurus
+- Update README with communication examples
+- Create Storybook stories showing messaging in action
+
+**Technical Architecture:**
+```
+TabManager (this library)
+  ↓ uses
+Communication Library (@sitic-web/iframe-messaging)
+  ↓ provides
+- Message validation
+- Origin whitelisting
+- Retry mechanisms
+- Message queue
+- Event subscriptions
+```
+
+**Consumer Usage Example:**
+```typescript
+import { TabManager, useTabManager } from '@sitic-web/tab-manager'
+
+function App() {
+  const { sendMessage, subscribe } = useTabManager()
+
+  useEffect(() => {
+    // Listen for auth token requests from iframes
+    const unsubscribe = subscribe('REQUEST_AUTH_TOKEN', (message) => {
+      const token = getAuthToken()
+      sendMessage(message.tabId, {
+        type: 'AUTH_TOKEN_RESPONSE',
+        payload: { token }
+      })
+    })
+
+    return unsubscribe
+  }, [subscribe, sendMessage])
+
+  return <TabManager config={{ maxTabs: 20 }} />
+}
+```
+
+**Success Criteria:**
+- ✅ Communication library successfully integrated
+- ✅ Bidirectional messaging works flawlessly
+- ✅ Message queuing for virtualized tabs functional
+- ✅ Origin validation and security measures in place
+- ✅ Consumer API is intuitive and well-documented
+- ✅ All integration tests passing
+- ✅ Zero breaking changes to existing TabManager API
+
+**Estimated Total Time:** 38-40 days
+- Original phases 0-9: 26 days
+- Phase 10 (SiticTheme Design): 7 days
+- Phase 11 (Communication Integration): 5 days
 
 ## Important Notes
 

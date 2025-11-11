@@ -12,4 +12,3 @@ export { useActivityStore } from './activityStore'
 // Public types
 export type { TabStore, TabLimitStatus } from './types'
 export type { ActivityStore, TabActivity } from './activityStore'
-export type { MessagingSlice } from './tabMessagingOperations'

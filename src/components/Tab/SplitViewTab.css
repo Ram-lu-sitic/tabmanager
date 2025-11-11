@@ -1,0 +1,297 @@
+/**
+ * SplitViewTab Styles
+ * Special tab for splitview with dropdown
+ */
+
+/* ============================================
+   SplitView Tab Base
+   ============================================ */
+
+.splitview-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sitic-spacing-2);
+  padding: var(--sitic-spacing-2) var(--sitic-spacing-4);
+  background: var(--sitic-color-primary-50);
+  border: 1px solid var(--sitic-color-primary-200);
+  border-radius: var(--sitic-border-radius-md) var(--sitic-border-radius-md) 0 0;
+  cursor: pointer;
+  transition: all var(--sitic-animation-duration-fast) var(--sitic-animation-easing-default);
+  min-width: 140px;
+  max-width: 240px;
+  position: relative;
+  user-select: none;
+}
+
+.splitview-tab:hover {
+  background: var(--sitic-color-primary-100);
+  border-color: var(--sitic-color-primary-300);
+}
+
+.splitview-tab:focus-visible {
+  outline: 2px solid var(--sitic-color-primary-500);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   State Variants
+   ============================================ */
+
+.splitview-tab--active {
+  background: var(--sitic-color-primary-100);
+  border-bottom-color: var(--sitic-color-primary-600);
+  border-bottom-width: 3px;
+  padding-bottom: calc(var(--sitic-spacing-2) - 2px);
+  z-index: 2;
+}
+
+.splitview-tab--pinned {
+  background: var(--sitic-color-primary-100);
+  border-color: var(--sitic-color-primary-300);
+}
+
+.splitview-tab--pinned.splitview-tab--active {
+  background: var(--sitic-color-primary-200);
+}
+
+.splitview-tab--loading {
+  opacity: 0.7;
+}
+
+.splitview-tab--error {
+  background: var(--sitic-color-semantic-error-subtle);
+  border-color: var(--sitic-color-semantic-error-base);
+}
+
+/* ============================================
+   Tab Components
+   ============================================ */
+
+.splitview-tab__split-icon {
+  flex-shrink: 0;
+  font-size: var(--sitic-typography-font-size-base);
+  color: var(--sitic-color-primary-600);
+  font-weight: var(--sitic-typography-font-weight-bold);
+}
+
+.splitview-tab__title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--sitic-typography-font-size-sm);
+  font-weight: var(--sitic-typography-font-weight-medium);
+  color: var(--sitic-color-primary-700);
+}
+
+.splitview-tab__close,
+.splitview-tab__pin {
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: var(--sitic-spacing-1);
+  border-radius: var(--sitic-border-radius-sm);
+  transition: all var(--sitic-animation-duration-fast);
+  font-size: var(--sitic-typography-font-size-lg);
+  line-height: 1;
+  color: var(--sitic-color-primary-600);
+}
+
+.splitview-tab__close:hover,
+.splitview-tab__pin:hover {
+  background: var(--sitic-color-primary-200);
+  color: var(--sitic-color-primary-700);
+}
+
+.splitview-tab__close:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.splitview-tab__pin--active {
+  color: var(--sitic-color-primary-700);
+  background: var(--sitic-color-primary-100);
+}
+
+/* ============================================
+   Dropdown Container
+   ============================================ */
+
+.splitview-tab-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 220px;
+  max-width: 300px;
+  background: var(--sitic-color-background-primary);
+  border: 1px solid var(--sitic-color-border-strong);
+  border-radius: var(--sitic-border-radius-md);
+  box-shadow: var(--sitic-shadow-lg);
+  padding: var(--sitic-spacing-3);
+  z-index: var(--sitic-z-index-dropdown);
+  margin-top: var(--sitic-spacing-1);
+  animation: dropdownSlideIn var(--sitic-animation-duration-base) var(--sitic-animation-easing-out);
+}
+
+@keyframes dropdownSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   Dropdown Header
+   ============================================ */
+
+.splitview-tab-dropdown__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--sitic-spacing-2);
+  border-bottom: 1px solid var(--sitic-color-border-default);
+  margin-bottom: var(--sitic-spacing-2);
+}
+
+.splitview-tab-dropdown__title {
+  font-size: var(--sitic-typography-font-size-sm);
+  font-weight: var(--sitic-typography-font-weight-semibold);
+  color: var(--sitic-color-foreground-primary);
+}
+
+.splitview-tab-dropdown__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 var(--sitic-spacing-1);
+  background: var(--sitic-color-primary-100);
+  color: var(--sitic-color-primary-700);
+  border-radius: var(--sitic-border-radius-full);
+  font-size: var(--sitic-typography-font-size-xs);
+  font-weight: var(--sitic-typography-font-weight-bold);
+}
+
+/* ============================================
+   Panels List
+   ============================================ */
+
+.splitview-tab-dropdown__panels {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sitic-spacing-2);
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.splitview-tab-dropdown__panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sitic-spacing-2);
+  background: var(--sitic-color-background-secondary);
+  border: 1px solid var(--sitic-color-border-default);
+  border-radius: var(--sitic-border-radius-sm);
+  cursor: grab;
+  transition: all var(--sitic-animation-duration-fast);
+}
+
+.splitview-tab-dropdown__panel:hover {
+  background: var(--sitic-color-background-tertiary);
+  border-color: var(--sitic-color-border-strong);
+  transform: translateX(4px);
+}
+
+.splitview-tab-dropdown__panel:active {
+  cursor: grabbing;
+}
+
+.splitview-tab-dropdown__panel-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sitic-spacing-1);
+  flex: 1;
+}
+
+.splitview-tab-dropdown__panel-id {
+  font-size: var(--sitic-typography-font-size-sm);
+  font-weight: var(--sitic-typography-font-weight-medium);
+  color: var(--sitic-color-foreground-primary);
+}
+
+.splitview-tab-dropdown__panel-size {
+  font-size: var(--sitic-typography-font-size-xs);
+  color: var(--sitic-color-foreground-tertiary);
+}
+
+.splitview-tab-dropdown__detach-button {
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: var(--sitic-spacing-1);
+  border-radius: var(--sitic-border-radius-sm);
+  color: var(--sitic-color-foreground-secondary);
+  font-size: var(--sitic-typography-font-size-base);
+  line-height: 1;
+  transition: all var(--sitic-animation-duration-fast);
+}
+
+.splitview-tab-dropdown__detach-button:hover {
+  background: var(--sitic-color-primary-100);
+  color: var(--sitic-color-primary-600);
+  transform: scale(1.2);
+}
+
+/* ============================================
+   Dropdown Footer
+   ============================================ */
+
+.splitview-tab-dropdown__footer {
+  padding-top: var(--sitic-spacing-2);
+  border-top: 1px solid var(--sitic-color-border-default);
+  margin-top: var(--sitic-spacing-2);
+}
+
+.splitview-tab-dropdown__hint {
+  font-size: var(--sitic-typography-font-size-xs);
+  color: var(--sitic-color-foreground-tertiary);
+  font-style: italic;
+}
+
+/* ============================================
+   Dark Mode Support
+   ============================================ */
+
+[data-theme='dark'] .splitview-tab {
+  background: var(--sitic-color-primary-900);
+  border-color: var(--sitic-color-primary-700);
+}
+
+[data-theme='dark'] .splitview-tab:hover {
+  background: var(--sitic-color-primary-800);
+}
+
+[data-theme='dark'] .splitview-tab--active {
+  background: var(--sitic-color-primary-800);
+}
+
+[data-theme='dark'] .splitview-tab-dropdown {
+  background: var(--sitic-color-background-primary);
+  border-color: var(--sitic-color-border-strong);
+}
+
+[data-theme='dark'] .splitview-tab-dropdown__panel {
+  background: var(--sitic-color-background-secondary);
+  border-color: var(--sitic-color-border-default);
+}
+
+[data-theme='dark'] .splitview-tab-dropdown__panel:hover {
+  background: var(--sitic-color-background-tertiary);
+}

@@ -1,0 +1,182 @@
+/**
+ * SplitView Styles
+ * Uses SiticTheme design tokens exclusively
+ */
+
+/* Split View Container */
+.splitView {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background: var(--sitic-color-background-primary);
+  overflow: hidden;
+}
+
+/* Vertical orientation (side by side) */
+.splitVertical {
+  flex-direction: row;
+}
+
+/* Horizontal orientation (stacked) */
+.splitHorizontal {
+  flex-direction: column;
+}
+
+/* Panel */
+.panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--sitic-color-background-primary);
+  border: 1px solid var(--sitic-color-border-subtle);
+  transition: flex-basis var(--sitic-animation-duration-fast) var(--sitic-animation-easing-default);
+}
+
+/* Resizer - Almost invisible by default, visible on hover */
+.resizer {
+  position: relative;
+  flex-shrink: 0;
+  background: var(--sitic-color-border-subtle);
+  opacity: 0.1; /* Almost invisible by default */
+  transition:
+    background var(--sitic-animation-duration-base) var(--sitic-animation-easing-default),
+    opacity var(--sitic-animation-duration-base) var(--sitic-animation-easing-default),
+    transform var(--sitic-animation-duration-base) var(--sitic-animation-easing-default);
+  z-index: var(--sitic-z-index-sticky);
+}
+
+/* Vertical resizer (between vertical panels) */
+.resizerVertical {
+  width: 4px;
+  height: 100%;
+  cursor: col-resize;
+  /* Wider hover area for easier interaction */
+  padding: 0 6px;
+  margin: 0 -6px;
+}
+
+/* Horizontal resizer (between horizontal panels) */
+.resizerHorizontal {
+  width: 100%;
+  height: 4px;
+  cursor: row-resize;
+  /* Taller hover area for easier interaction */
+  padding: 6px 0;
+  margin: -6px 0;
+}
+
+/* Resizer hover state - Fully visible */
+.resizer:hover {
+  background: var(--sitic-color-primary-500);
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+/* Resizer active (during drag) - Fully visible with stronger color */
+.resizer:active {
+  background: var(--sitic-color-primary-600);
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+/* Split view during resize - Show resizer and lock panels */
+.splitResizing .panel {
+  pointer-events: none;
+  user-select: none;
+}
+
+.splitResizing .resizer {
+  background: var(--sitic-color-primary-600);
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+/* Close button */
+.closeButton {
+  position: absolute;
+  top: var(--sitic-spacing-2);
+  right: var(--sitic-spacing-2);
+  width: var(--sitic-component-icon-md);
+  height: var(--sitic-component-icon-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: var(--sitic-border-radius-sm);
+  background: var(--sitic-color-background-secondary);
+  color: var(--sitic-color-foreground-secondary);
+  font-size: var(--sitic-typography-font-size-xl);
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.7;
+  transition:
+    opacity var(--sitic-animation-duration-fast) var(--sitic-animation-easing-default),
+    background var(--sitic-animation-duration-fast) var(--sitic-animation-easing-default),
+    color var(--sitic-animation-duration-fast) var(--sitic-animation-easing-default),
+    transform var(--sitic-animation-duration-fast) var(--sitic-animation-easing-default);
+  z-index: var(--sitic-z-index-dropdown);
+}
+
+.closeButton:hover {
+  opacity: 1;
+  background: var(--sitic-color-semantic-error-base);
+  color: var(--sitic-color-background-primary);
+  transform: scale(1.1);
+}
+
+.closeButton:active {
+  transform: scale(0.95);
+}
+
+.closeButton:focus-visible {
+  outline: 2px solid var(--sitic-color-primary-500);
+  outline-offset: 2px;
+}
+
+/* Responsive - Mobile (disable horizontal splits) */
+@media (max-width: 600px) {
+  .splitHorizontal {
+    flex-direction: column;
+  }
+
+  .resizerHorizontal {
+    display: none;
+  }
+
+  .panel {
+    min-height: 200px;
+  }
+}
+
+/* Responsive - Tablet */
+@media (min-width: 600px) and (max-width: 960px) {
+  .panel {
+    min-width: 250px;
+    min-height: 250px;
+  }
+}
+
+/* Dark mode adjustments */
+[data-theme='dark'] .splitView {
+  background: var(--sitic-color-background-primary);
+}
+
+[data-theme='dark'] .panel {
+  border-color: var(--sitic-color-border-default);
+}
+
+[data-theme='dark'] .resizer {
+  background: var(--sitic-color-border-default);
+  opacity: 0.15; /* Slightly more visible in dark mode */
+}
+
+[data-theme='dark'] .resizer:hover {
+  background: var(--sitic-color-primary-400);
+  opacity: 1;
+}
+
+[data-theme='dark'] .resizer:active {
+  background: var(--sitic-color-primary-500);
+}

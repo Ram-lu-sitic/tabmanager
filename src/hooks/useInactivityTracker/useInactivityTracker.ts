@@ -15,6 +15,7 @@ const DEFAULT_OPTIONS: Required<UseInactivityTrackerOptions> = {
   throttle: 1000, // 1 second
   onInactive: () => {},
   inactivityThreshold: 60000, // 1 minute
+  checkInterval: 60000, // 1 minute
 }
 
 /**
@@ -135,15 +136,15 @@ export function useInactivityTracker(
   useEffect(() => {
     if (!opts.onInactive) return
 
-    // Check every minute
-    checkIntervalRef.current = setInterval(checkInactivity, 60000)
+    // Check at configured interval (default: every minute)
+    checkIntervalRef.current = setInterval(checkInactivity, opts.checkInterval)
 
     return () => {
       if (checkIntervalRef.current) {
         clearInterval(checkIntervalRef.current)
       }
     }
-  }, [checkInactivity, opts.onInactive])
+  }, [checkInactivity, opts.onInactive, opts.checkInterval])
 
   /**
    * Track activity on active tab change

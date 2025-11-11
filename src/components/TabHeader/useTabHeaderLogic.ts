@@ -20,6 +20,7 @@ export function useTabHeaderLogic(): TabHeaderLogicReturn {
   const activeTabId = useTabStore((state) => state.activeTabId)
   const activateTab = useTabStore((state) => state.activateTab)
   const closeTab = useTabStore((state) => state.closeTab)
+  const closeSplitView = useTabStore((state) => state.closeSplitView)
   const pinTab = useTabStore((state) => state.pinTab)
   const unpinTab = useTabStore((state) => state.unpinTab)
 
@@ -38,12 +39,18 @@ export function useTabHeaderLogic(): TabHeaderLogicReturn {
 
   /**
    * Handle tab close
+   * Detects if tab is splitview and uses appropriate close function
    */
   const handleTabClose = useCallback(
     (tabId: string) => {
-      closeTab(tabId)
+      const tab = tabs.find((t) => t.id === tabId)
+      if (tab?.type === 'splitview') {
+        closeSplitView(tabId)
+      } else {
+        closeTab(tabId)
+      }
     },
-    [closeTab]
+    [tabs, closeTab, closeSplitView]
   )
 
   /**

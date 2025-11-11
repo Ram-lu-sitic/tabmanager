@@ -103,15 +103,8 @@ HTMLCanvasElement.prototype.getContext = vi.fn().mockImplementation(function (
   return originalGetContext.call(this, contextType as any)
 })
 
-// Mock time utilities with controllable time for testing
-// Create a mocked time store that can be controlled by tests
-let mockedTime: number | null = null
-
-// Expose setMockedTime globally for tests (using globalThis for Bun compatibility)
-;(globalThis as any).setMockedTime = (time: number | null) => {
-  mockedTime = time
-}
-
+// Mock time utilities to work with vi.setSystemTime() from fake timers
+// Using a factory function to ensure Date.now() is evaluated at call time, not mock definition time
 vi.mock('@/utils/time', () => ({
-  now: () => mockedTime ?? Date.now(),
+  now: vi.fn(() => Date.now()),
 }))

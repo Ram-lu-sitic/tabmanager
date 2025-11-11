@@ -15,7 +15,7 @@ import { createOperationsSlice } from './tabOperations'
 import { createStateOperationsSlice } from './tabStateOperations'
 import { createUtilitiesSlice } from './tabUtilities'
 import { createVirtualizationSlice } from './tabVirtualizationOperations'
-import { createMessagingSlice, type MessagingSlice } from './tabMessagingOperations'
+import { createSplitViewSlice } from './splitViewSlice'
 import type { TabStore } from './types'
 
 /**
@@ -40,13 +40,14 @@ import type { TabStore } from './types'
  * }
  * ```
  */
-export const useTabStore = create<TabStore & MessagingSlice>()(
+export const useTabStore = create<TabStore>()(
   devtools(
     (...args) => ({
       // ============================================
       // Initial State
       // ============================================
-      tabs: [],
+      tabs: [], // Includes both normal and splitview tabs
+      tabCache: new Map(), // Cache for tabs inside splitviews
       activeTabId: null,
       config: {
         maxTabs: 20,
@@ -60,7 +61,7 @@ export const useTabStore = create<TabStore & MessagingSlice>()(
       ...createOperationsSlice(...args),
       ...createStateOperationsSlice(...args),
       ...createVirtualizationSlice(...args),
-      ...createMessagingSlice(...args),
+      ...createSplitViewSlice(...args),
       ...createUtilitiesSlice(...args),
     }),
     { name: 'TabStore' } // DevTools name

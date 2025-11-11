@@ -9,23 +9,10 @@ import {
   getTabsToVirtualize,
   shouldVirtualizeTab,
 } from '@/utils/virtualization/virtualizationManager'
-import type { Tab } from '@/types/tab'
 import type { VirtualizationConfig } from '@/utils/virtualization/types'
+import { createMockTab } from '../../factories'
 
 describe('virtualizationManager', () => {
-  const createMockTab = (overrides: Partial<Tab> = {}): Tab => ({
-    id: 'tab-1',
-    url: 'https://example.com',
-    title: 'Example Tab',
-    pinned: false,
-    sleeping: false,
-    virtualized: false,
-    lastActiveTime: Date.now(),
-    loading: false,
-    error: false,
-    timestamp: Date.now(),
-    ...overrides,
-  })
 
   describe('DEFAULT_VIRTUALIZATION_CONFIG', () => {
     it('should have correct default values', () => {

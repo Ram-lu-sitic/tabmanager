@@ -1,0 +1,138 @@
+/**
+ * SplitView Slice for Zustand Store
+ * Pure functions slice for split view operations
+ */
+
+import type { StateCreator } from 'zustand'
+import type { TabStore } from './types'
+import type { CreateSplitViewOptions } from '@/components/SplitView/types'
+import * as splitViewOps from './splitViewOperations'
+import {
+  generatePanelId,
+  calculateEqualSizes,
+  normalizePanelSizes,
+} from '@/components/SplitView/splitViewUtils'
+
+/**
+ * Create split view operations slice
+ * Follows same pattern as other store slices
+ */
+export const createSplitViewSlice: StateCreator<
+  TabStore,
+  [['zustand/devtools', never]],
+  [],
+  Pick<
+    TabStore,
+    | 'createSplitView'
+    | 'closeSplitView'
+    | 'updatePanelSizes'
+    | 'toggleSplitViewPin'
+    | 'removeTabFromSplit'
+    | 'setActiveSplitView'
+    | 'getSplitView'
+  >
+> = (set, get) => ({
+  /**
+   * Create a new split view
+   */
+  createSplitView: (options: CreateSplitViewOptions) => {
+    const state = get()
+    const result = splitViewOps.createSplitView(state, options)
+
+    if (result.success && result.data) {
+      // Need to create the actual split view config
+      const { tabIds, orientation = 'vertical', sizes, pinned = false } = options
+
+      const splitViewId = result.data
+      const panelSizes = sizes ? normalizePanelSizes(sizes) : calculateEqualSizes(tabIds.length)
+
+      const panels = tabIds.map((tabId, index) => ({
+        id: generatePanelId(splitViewId, index),
+        tabId,
+        size: panelSizes[index] ?? 0,
+        minSize: 10,
+      }))
+
+      const newSplitView = {
+        id: splitViewId,
+        orientation,
+        panels,
+        pinned,
+        timestamp: Date.now(),
+      }
+
+      set(
+        (state) => ({
+          splitViews: [...state.splitViews, newSplitView],
+          activeSplitViewId: splitViewId,
+        }),
+        false,
+        'createSplitView'
+      )
+    }
+
+    return result
+  },
+
+  /**
+   * Close a split view
+   */
+  closeSplitView: (splitViewId: string) => {
+    set(
+      (state) => splitViewOps.closeSplitView(state, splitViewId),
+      false,
+      'closeSplitView'
+    )
+  },
+
+  /**
+   * Update panel sizes
+   */
+  updatePanelSizes: (splitViewId: string, sizes: number[]) => {
+    set(
+      (state) => splitViewOps.updatePanelSizes(state, splitViewId, sizes),
+      false,
+      'updatePanelSizes'
+    )
+  },
+
+  /**
+   * Toggle split view pin
+   */
+  toggleSplitViewPin: (splitViewId: string) => {
+    set(
+      (state) => splitViewOps.toggleSplitViewPin(state, splitViewId),
+      false,
+      'toggleSplitViewPin'
+    )
+  },
+
+  /**
+   * Remove tab from split view
+   */
+  removeTabFromSplit: (splitViewId: string, tabId: string) => {
+    set(
+      (state) => splitViewOps.removeTabFromSplit(state, splitViewId, tabId),
+      false,
+      'removeTabFromSplit'
+    )
+  },
+
+  /**
+   * Set active split view
+   */
+  setActiveSplitView: (splitViewId: string | null) => {
+    set(
+      (state) => splitViewOps.setActiveSplitView(state, splitViewId),
+      false,
+      'setActiveSplitView'
+    )
+  },
+
+  /**
+   * Get split view by ID
+   */
+  getSplitView: (splitViewId: string) => {
+    return get().splitViews.find((sv) => sv.id === splitViewId)
+  },
+})

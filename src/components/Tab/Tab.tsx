@@ -1,58 +1,20 @@
 /**
- * Tab Component - Functional & Declarative
- * Individual tab in TabHeader with state indicators
+ * Tab Component - Wrapper for Normal and SplitView Tabs
+ * Conditionally renders NormalTab or SplitViewTab based on tab type
  */
 
-import { type FC, memo, useCallback } from 'react'
-import { TabIcon } from './TabIcon'
+import { type FC, memo } from 'react'
+import { NormalTab } from './NormalTab'
+import { SplitViewTab } from './SplitViewTab'
 import type { TabProps } from './types'
-import { useTabStates } from './useTabStates'
-import './Tab.css'
-
-const CloseButton: FC<{
-  onClick: (e: React.MouseEvent) => void
-  disabled: boolean
-}> = memo(({ onClick, disabled }) => (
-  <button
-    type="button"
-    className="tab__close"
-    onClick={onClick}
-    disabled={disabled}
-    aria-label="Close tab"
-  >
-    ×
-  </button>
-))
-
-CloseButton.displayName = 'CloseButton'
-
-const PinButton: FC<{
-  isPinned: boolean
-  onClick: (e: React.MouseEvent) => void
-}> = memo(({ isPinned, onClick }) => (
-  <button
-    type="button"
-    className={`tab__pin ${isPinned ? 'tab__pin--active' : ''}`}
-    onClick={onClick}
-    aria-label={isPinned ? 'Unpin tab' : 'Pin tab'}
-    title={isPinned ? 'Unpin' : 'Pin'}
-  >
-    📌
-  </button>
-))
-
-PinButton.displayName = 'PinButton'
+import { useTabStore } from '@/store'
 
 /**
- * Custom comparison function for Tab component memoization
- * Ignores lastActiveTime changes to prevent unnecessary re-renders
- * Only re-renders when properties that affect visual representation change
+ * Custom comparison for Tab wrapper memoization
  */
 const areTabPropsEqual = (prevProps: TabProps, nextProps: TabProps): boolean => {
-  // Quick reference check - if same object, no need to deep compare
   if (prevProps === nextProps) return true
 
-  // Compare primitives
   if (
     prevProps.isActive !== nextProps.isActive ||
     prevProps.className !== nextProps.className ||
@@ -61,7 +23,6 @@ const areTabPropsEqual = (prevProps: TabProps, nextProps: TabProps): boolean => 
     return false
   }
 
-  // Compare callbacks (function identity)
   if (
     prevProps.onClick !== nextProps.onClick ||
     prevProps.onClose !== nextProps.onClose ||
@@ -71,99 +32,56 @@ const areTabPropsEqual = (prevProps: TabProps, nextProps: TabProps): boolean => 
     return false
   }
 
-  // Compare tab object - EXCLUDE lastActiveTime
   const prevTab = prevProps.tab
   const nextTab = nextProps.tab
 
   if (
     prevTab.id !== nextTab.id ||
-    prevTab.url !== nextTab.url ||
+    prevTab.type !== nextTab.type ||
     prevTab.title !== nextTab.title ||
-    prevTab.icon !== nextTab.icon ||
     prevTab.pinned !== nextTab.pinned ||
-    prevTab.sleeping !== nextTab.sleeping ||
-    prevTab.virtualized !== nextTab.virtualized ||
     prevTab.loading !== nextTab.loading ||
-    prevTab.error !== nextTab.error ||
-    prevTab.hasLock !== nextTab.hasLock
-    // NOTE: Intentionally NOT comparing lastActiveTime
-    // This field updates frequently but doesn't affect visual representation
+    prevTab.error !== nextTab.error
   ) {
     return false
   }
 
-  // Props are equal
   return true
 }
 
 export const Tab: FC<TabProps> = memo(
   ({ tab, isActive, onClick, onClose, onPin, onUnpin, className = '', draggable = false }) => {
-    const { state, isPinned } = useTabStates(tab, isActive)
+    const detachTabFromSplit = useTabStore((state) => state.detachTabFromSplit)
 
-    const handleClick = useCallback(() => {
-      onClick?.(tab.id)
-    }, [onClick, tab.id])
+    // Render SplitViewTab for splitview tabs
+    if (tab.type === 'splitview') {
+      return (
+        <SplitViewTab
+          tab={tab}
+          isActive={isActive}
+          onClick={onClick}
+          onClose={onClose}
+          onPin={onPin}
+          onUnpin={onUnpin}
+          onDetachPanel={detachTabFromSplit}
+          className={className}
+          draggable={draggable}
+        />
+      )
+    }
 
-    const handleKeyDown = useCallback(
-      (e: React.KeyboardEvent) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault()
-          onClick?.(tab.id)
-        }
-      },
-      [onClick, tab.id]
-    )
-
-    const handleClose = useCallback(
-      (e: React.MouseEvent) => {
-        e.stopPropagation()
-        onClose?.(tab.id)
-      },
-      [onClose, tab.id]
-    )
-
-    const handlePin = useCallback(
-      (e: React.MouseEvent) => {
-        e.stopPropagation()
-        if (isPinned) {
-          onUnpin?.(tab.id)
-        } else {
-          onPin?.(tab.id)
-        }
-      },
-      [isPinned, onPin, onUnpin, tab.id]
-    )
-
-    const tabClasses = [
-      'tab',
-      isActive && 'tab--active',
-      isPinned && 'tab--pinned',
-      `tab--${state}`,
-      className,
-    ]
-      .filter(Boolean)
-      .join(' ')
-
+    // Render NormalTab for normal tabs
     return (
-      <div
-        className={tabClasses}
-        onClick={handleClick}
-        onKeyDown={handleKeyDown}
+      <NormalTab
+        tab={tab}
+        isActive={isActive}
+        onClick={onClick}
+        onClose={onClose}
+        onPin={onPin}
+        onUnpin={onUnpin}
+        className={className}
         draggable={draggable}
-        role="tab"
-        tabIndex={0}
-        aria-selected={isActive}
-        aria-label={tab.title}
-        title={tab.title}
-      >
-        <TabIcon state={state} size="sm" className="tab__icon" />
-
-        <span className="tab__title">{tab.title}</span>
-
-        {isPinned && <PinButton isPinned={isPinned} onClick={handlePin} />}
-
-        <CloseButton onClick={handleClose} disabled={isPinned} />
-      </div>
+      />
     )
   },
   areTabPropsEqual

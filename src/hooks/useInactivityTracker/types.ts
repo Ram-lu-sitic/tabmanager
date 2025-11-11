@@ -35,6 +35,9 @@ export interface UseInactivityTrackerOptions {
 
   // Inactivity threshold for callback (milliseconds, default: 60000)
   inactivityThreshold?: number
+
+  // Interval to check for inactive tabs (milliseconds, default: 60000)
+  checkInterval?: number
 }
 
 /**

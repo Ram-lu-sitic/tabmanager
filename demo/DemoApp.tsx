@@ -9,8 +9,8 @@ import { useTabStore } from '../src/store'
 import type { TabManagerConfig } from '../src/types'
 import './DemoApp.css'
 import { CollapsiblePanel } from './CollapsiblePanel'
-import { MessagingPanel } from './MessagingPanel'
 import { VirtualizationPanel } from './VirtualizationPanel'
+import { SplitViewPanel } from './SplitViewPanel'
 import './CollapsiblePanel.css'
 
 const config: TabManagerConfig = {
@@ -121,8 +121,8 @@ export function DemoApp() {
           <VirtualizationPanel />
         </CollapsiblePanel>
 
-        <CollapsiblePanel title="PostMessage Testing" icon="🖥️" defaultOpen={false}>
-          <MessagingPanel />
+        <CollapsiblePanel title="Vista Dividida" icon="⬌" defaultOpen={false}>
+          <SplitViewPanel />
         </CollapsiblePanel>
       </div>
       <div className="demo-content">

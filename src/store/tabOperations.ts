@@ -64,6 +64,7 @@ export const createOperationsSlice: StateCreator<
     const now = Date.now()
     const newTab: Tab = {
       id: generateTabId(),
+      type: 'normal', // NEW: Explicitly set type
       url,
       title,
       pinned: false,

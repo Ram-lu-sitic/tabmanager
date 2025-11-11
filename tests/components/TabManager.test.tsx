@@ -3,26 +3,17 @@
  */
 
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import '@testing-library/jest-dom/vitest'
 import { TabManager } from '../../src/components/TabManager'
 import { useTabStore } from '../../src/store/tabStore'
-import type { TabManagerConfig } from '../../src/types/config'
+import { setupStoreTest } from '../helpers'
+import { createMockConfig } from '../factories'
 
 describe('TabManager Component', () => {
-  const defaultConfig: TabManagerConfig = {
-    maxTabs: 20,
-    defaultAllowSleep: true,
-  }
+  setupStoreTest()
 
-  beforeEach(() => {
-    // Reset store before each test
-    useTabStore.setState({
-      tabs: [],
-      activeTabId: null,
-      config: defaultConfig,
-    })
-  })
+  const defaultConfig = createMockConfig()
 
   it('should render without crashing', () => {
     const { container } = render(<TabManager config={defaultConfig} />)

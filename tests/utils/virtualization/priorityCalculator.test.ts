@@ -8,23 +8,10 @@ import {
   calculateTabPriorities,
   getVirtualizationCandidates,
 } from '@/utils/virtualization/priorityCalculator'
-import type { Tab } from '@/types/tab'
 import type { PriorityFactors } from '@/utils/virtualization/types'
+import { createMockTab } from '../../factories'
 
 describe('priorityCalculator', () => {
-  const createMockTab = (overrides: Partial<Tab> = {}): Tab => ({
-    id: 'tab-1',
-    url: 'https://example.com',
-    title: 'Example Tab',
-    pinned: false,
-    sleeping: false,
-    virtualized: false,
-    lastActiveTime: Date.now() - 10 * 60 * 1000, // 10 minutes ago
-    loading: false,
-    error: false,
-    timestamp: Date.now(),
-    ...overrides,
-  })
 
   describe('calculateTabPriority', () => {
     it('should give highest priority to pinned tabs', () => {

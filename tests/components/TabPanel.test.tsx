@@ -3,19 +3,14 @@
  */
 
 import { act, render, screen, waitFor } from '@testing-library/react'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import '@testing-library/jest-dom/vitest'
 import { TabPanel } from '../../src/components/TabPanel'
 import { useTabStore } from '../../src/store/tabStore'
+import { setupStoreTest } from '../helpers'
 
 describe('TabPanel Component', () => {
-  beforeEach(() => {
-    useTabStore.setState({
-      tabs: [],
-      activeTabId: null,
-      config: { maxTabs: 20, defaultAllowSleep: true },
-    })
-  })
+  setupStoreTest()
 
   it('should render empty state when no active tab', () => {
     render(<TabPanel />)

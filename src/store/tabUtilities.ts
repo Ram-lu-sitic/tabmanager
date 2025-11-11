@@ -31,15 +31,25 @@ export const createUtilitiesSlice: StateCreator<
   TabStore,
   [],
   [],
-  Pick<TabStore, 'getTab' | 'getLimitStatus' | 'reorderTabs' | 'setConfig' | 'clearLastError'>
+  Pick<TabStore, 'getTab' | 'getTabFromCache' | 'getLimitStatus' | 'reorderTabs' | 'setConfig' | 'clearLastError' | 'reset'>
 > = (set, get) => ({
   /**
-   * Get a tab by ID
+   * Get a tab by ID from tabs array
    * @param tabId - The tab ID to find
    * @returns The tab if found, undefined otherwise
    */
   getTab: (tabId: string) => {
     return get().tabs.find((tab) => tab.id === tabId)
+  },
+
+  /**
+   * Get a tab by ID from tabCache (for splitview panels)
+   * Used to retrieve full tab data for iframes inside splitviews
+   * @param tabId - The tab ID to find in cache
+   * @returns The cached tab if found, undefined otherwise
+   */
+  getTabFromCache: (tabId: string) => {
+    return get().tabCache.get(tabId)
   },
 
   /**
@@ -92,5 +102,18 @@ export const createUtilitiesSlice: StateCreator<
    */
   clearLastError: () => {
     set({ lastError: null })
+  },
+
+  /**
+   * Reset store to initial state
+   * Clears all tabs, cache, and resets activeTabId
+   */
+  reset: () => {
+    set({
+      tabs: [],
+      tabCache: new Map(),
+      activeTabId: null,
+      lastError: null,
+    })
   },
 })

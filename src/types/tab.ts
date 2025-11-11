@@ -2,8 +2,27 @@
  * Tab Type Definitions
  */
 
+import type { SplitPanel, SplitOrientation } from '@/components/SplitView/types'
+
+/**
+ * Tab type discriminator
+ */
+export type TabType = 'normal' | 'splitview'
+
+/**
+ * Split view configuration for splitview tabs
+ */
+export interface SplitViewTabConfig {
+  panels: SplitPanel[]
+  orientation: SplitOrientation
+}
+
+/**
+ * Base Tab interface
+ */
 export interface Tab {
   id: string
+  type: TabType
   url: string
   title: string
   icon?: string
@@ -17,6 +36,9 @@ export interface Tab {
   config?: TabConfig
   savedState?: TabState
   hasLock?: boolean
+
+  // Only for type='splitview'
+  splitConfig?: SplitViewTabConfig
 }
 
 export interface TabConfig {

@@ -8,6 +8,7 @@ import { type FC, memo } from 'react'
 import { useTabStore } from '../../store'
 import type { Tab } from '../../types'
 import { IFrameWrapper, getSandboxAttributes } from '../IFrameWrapper'
+import { SplitViewContainer } from '../SplitView'
 import type { TabPanelProps } from './types'
 import { useTabPanelLogic } from './useTabPanelLogic'
 import './TabPanel.css'
@@ -65,14 +66,70 @@ const TabIFrame: FC<{ tab: Tab; isActive: boolean }> = memo(
 
 TabIFrame.displayName = 'TabIFrame'
 
-export const TabPanel: FC<TabPanelProps> = ({ className = '' }) => {
+export const TabPanel: FC<TabPanelProps> = ({ tabId, className = '' }) => {
   const tabs = useTabStore((state) => state.tabs)
+  const getTabFromCache = useTabStore((state) => state.getTabFromCache)
   const { activeTab, hasActiveTab } = useTabPanelLogic()
 
+  // DEBUG: Log SIEMPRE al inicio
+  console.log('[TabPanel] ===== INICIO =====')
+  console.log('[TabPanel] tabId prop:', tabId)
+  console.log('[TabPanel] activeTab:', activeTab)
+  console.log('[TabPanel] activeTab?.type:', activeTab?.type)
+  console.log('[TabPanel] hasActiveTab:', hasActiveTab)
+  console.log('[TabPanel] tabs.length:', tabs.length)
+
+  // If specific tabId provided (SplitView panel mode)
+  // This is used by SplitViewContainer to render individual panels
+  if (tabId) {
+    // First try to find in tabs array (for normal tabs outside splitview)
+    let tab = tabs.find((t) => t.id === tabId)
+    console.log(`[TabPanel] Looking for tabId ${tabId} in tabs array:`, tab ? 'FOUND' : 'NOT FOUND')
+
+    // If not found, try cache (tabs inside splitviews are cached)
+    if (!tab) {
+      tab = getTabFromCache(tabId)
+      console.log(`[TabPanel] Looking for tabId ${tabId} in cache:`, tab ? 'FOUND' : 'NOT FOUND')
+    }
+
+    if (!tab) {
+      console.error(`[TabPanel] Tab ${tabId} not found in tabs or cache!`)
+      return <EmptyState className={className} />
+    }
+
+    console.log(`[TabPanel] Rendering iframe for tab ${tabId}:`, tab.title)
+    // Render iframe for this specific tab
+    return (
+      <div className={`tab-panel ${className}`}>
+        <div className="tab-panel__content">
+          <TabIFrame tab={tab} isActive={true} />
+        </div>
+      </div>
+    )
+  }
+
+  // Normal mode: render active tab
   if (!hasActiveTab) {
+    console.log('[TabPanel] NO activeTab, renderizando EmptyState')
     return <EmptyState className={className} />
   }
 
+  // If active tab is a splitview, render SplitViewContainer
+  console.log('[TabPanel] Verificando si es splitview:', activeTab?.type === 'splitview')
+  if (activeTab?.type === 'splitview') {
+    console.log('[TabPanel] ¡ES SPLITVIEW! Renderizando SplitViewContainer con ID:', activeTab.id)
+    return (
+      <div className={`tab-panel ${className}`}>
+        <div className="tab-panel__content">
+          <SplitViewContainer splitViewId={activeTab.id} />
+        </div>
+      </div>
+    )
+  }
+
+  console.log('[TabPanel] NO es splitview, renderizando tabs normales')
+
+  // Normal tabs: render all, show only active via CSS
   return (
     <div className={`tab-panel ${className}`}>
       <div className="tab-panel__content">

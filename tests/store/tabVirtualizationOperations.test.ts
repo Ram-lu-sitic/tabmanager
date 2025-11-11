@@ -2,32 +2,17 @@
  * Tests for tabVirtualizationOperations slice
  */
 
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { useActivityStore, useTabStore } from '@/store'
 import type { TabState } from '@/types/tab'
+import { setupStoreTest } from '../helpers'
 
 describe('tabVirtualizationOperations', () => {
-  beforeEach(() => {
-    // Reset store before each test
-    useTabStore.setState({
-      tabs: [],
-      activeTabId: null,
-      config: { maxTabs: 20, defaultAllowSleep: true },
-      lastError: null,
-    })
-  })
+  setupStoreTest()
 
   afterEach(() => {
     // Cleanup Activity Store (separate store for lastActiveTime tracking)
     useActivityStore.getState().clearAll()
-
-    // Cleanup Tab Store
-    useTabStore.setState({
-      tabs: [],
-      activeTabId: null,
-      config: { maxTabs: 20, defaultAllowSleep: true },
-      lastError: null,
-    })
   })
 
   describe('virtualizeTab', () => {

@@ -9,6 +9,7 @@ import { TabHeader } from '../TabHeader'
 import { TabLimitModal } from '../TabLimitModal'
 import { TabLimitToast } from '../TabLimitToast'
 import { TabPanel } from '../TabPanel'
+import { SplitView } from '../SplitView'
 import type { TabManagerProps } from './types'
 import '@/utils/libs/theme/theme.min.css'
 import './TabManager.css'
@@ -27,6 +28,7 @@ export function TabManager({
   const storeConfig = useTabStore((state) => state.config)
   const lastError = useTabStore((state) => state.lastError)
   const clearLastError = useTabStore((state) => state.clearLastError)
+  const closeSplitView = useTabStore((state) => state.closeSplitView)
 
   // Local state for toast and modal
   const [showToast, setShowToast] = useState(false)
@@ -106,6 +108,10 @@ export function TabManager({
     setShowModal(false)
   }, [])
 
+  // Get active tab and check if it's a splitview
+  const activeTab = activeTabId ? tabs.find((t) => t.id === activeTabId) : null
+  const isSplitView = activeTab?.type === 'splitview'
+
   return (
     <div className={`tab-manager ${className}`} data-theme="light">
       <div className="tab-manager__container">
@@ -116,7 +122,26 @@ export function TabManager({
             </div>
 
             <div className="tab-manager__content">
-              <TabPanel />
+              {isSplitView && activeTab?.splitConfig ? (
+                // Render SplitView if active tab is splitview type
+                <SplitView
+                  config={{
+                    id: activeTab.id,
+                    orientation: activeTab.splitConfig.orientation,
+                    panels: activeTab.splitConfig.panels,
+                    timestamp: activeTab.timestamp,
+                  }}
+                  onClose={() => closeSplitView(activeTab.id)}
+                >
+                  {activeTab.splitConfig.panels.map((panel) => {
+                    const tab = tabs.find((t) => t.id === panel.tabId)
+                    return tab ? <TabPanel key={panel.id} tabId={tab.id} /> : null
+                  })}
+                </SplitView>
+              ) : (
+                // Render single TabPanel for normal tabs
+                <TabPanel />
+              )}
             </div>
           </>
         )}

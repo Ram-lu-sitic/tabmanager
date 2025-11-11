@@ -23,9 +23,16 @@
     "format": "biome format --write .",
     "lint": "biome lint .",
     "check": "biome check .",
-    "test": "bunx vitest run",
-    "test:ui": "vitest --ui",
-    "test:coverage": "vitest --coverage",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:ui": "vitest --ui --open",
+    "test:coverage": "vitest run --coverage",
+    "test:report": "vitest run --reporter=verbose --reporter=json --outputFile=test-results.json",
+    "test:unit": "vitest run --config vitest.config.unit.ts",
+    "test:unit:watch": "vitest --config vitest.config.unit.ts",
+    "test:components": "vitest run --config vitest.config.component.ts",
+    "test:components:watch": "vitest --config vitest.config.component.ts",
+    "test:ci": "bunx vitest run --coverage --reporter=verbose --reporter=json --outputFile=ci-results.json",
     "prepublishOnly": "bun run build"
   },
   "peerDependencies": {
@@ -44,15 +51,15 @@
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.2",
     "@vitejs/plugin-react": "^4.3.4",
-    "@vitest/coverage-v8": "^1.6.0",
-    "@vitest/ui": "^1.6.0",
+    "@vitest/coverage-v8": "^4.0.8",
+    "@vitest/ui": "^4.0.8",
     "babel-plugin-react-compiler": "^19.1.0-rc.3",
     "jsdom": "^26.0.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "typescript": "^5.9.3",
     "vite": "^5.1.6",
-    "vitest": "^1.6.0"
+    "vitest": "^4.0.8"
   },
   "repository": {
     "type": "git",
